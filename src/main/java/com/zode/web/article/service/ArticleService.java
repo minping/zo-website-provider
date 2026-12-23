@@ -116,7 +116,8 @@ public interface ArticleService {
      * @param tag
      * @return
      */
-    Result queryAllArticle(String searchValue, String tag);
+    Result queryAllArticle(String searchValue, String tag,long pageSize,long pageNum);
+    Result queryAllArticleCount(String searchValue, String tag);
 
     /**
      * 每日统计发布文章数量

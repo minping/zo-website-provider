@@ -29,6 +29,15 @@
          order by create_time desc
     #end
 
+    #sql("queryArticleCount")
+        select count(zo_website_article_id) as num
+        from zo_website_article
+        where deleted = '0'
+        #if(searchValue) and instr(title,#para(searchValue)) > 0 #end
+        #if(tag) and tag_value = #para(tag) #end
+        #if(status) and status_value = #para(status) #end
+    #end
+
     #sql("queryRecommendArticle")
         select zo_website_article_id,title,tag_value,tag_text,author_name,date_format(create_time,'%Y-%m-%d %H:%i') create_time,
                date_format(publish_time,'%Y-%m-%d %H:%i') as publish_time,date_format(publish_time,'%Y-%m-%d') as publish_day,

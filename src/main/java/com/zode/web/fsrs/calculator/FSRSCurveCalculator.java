@@ -106,7 +106,7 @@ public class FSRSCurveCalculator {
     public static Map<String,List<Series>> parseLine(List<ReviewRecord> reviewRecords){
         Map<String,List<Series>> line = new HashMap<>();
         // ================= 可自定义参数 =================
-        int totalDays = 30;          // 总观察天数
+        int totalDays = 60;          // 总观察天数
         double initialS = 1.0;       // 初始记忆稳定性（天）
         int samplePoints = 100;     // 曲线采样点数（越高越平滑）
 

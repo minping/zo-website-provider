@@ -36,6 +36,30 @@
             WHERE deleted = '0'
             GROUP BY relation_id
         ) m ON m.relation_id = r.relation_id AND r.created_time = m.created_time
+        LEFT JOIN (
+            SELECT
+                relation_id,
+                COUNT(*) AS recent_cnt,
+                SUM(CASE WHEN rating_value = '4' THEN 1 ELSE 0 END) AS easy_cnt,
+                CASE
+                    WHEN COUNT(*) = 4
+                        AND SUM(CASE WHEN rating_value = '4' THEN 1 ELSE 0 END) = 4
+                        THEN 1 ELSE 0
+                    END AS is_consecutive_easy
+            FROM (
+                     SELECT
+                         relation_id,
+                         rating_value,
+                         ROW_NUMBER() OVER (
+                             PARTITION BY relation_id
+                             ORDER BY created_time DESC
+                             ) AS rn
+                     FROM zo_website_study_record
+                 ) t
+            WHERE rn <= 4
+            GROUP BY relation_id
+            ORDER BY is_consecutive_easy DESC, relation_id
+        ) e on e.relation_id = r.relation_id
     #end
 
     #sql("queryAgainOrEasy")

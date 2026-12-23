@@ -218,7 +218,7 @@ public class StudyServiceImpl extends BaseService implements StudyService {
         // 所有学习过的记录
         List<Record> list = Db.find(Db.getSqlPara(SQL_KEY + "queryHaveStudy"));
         List<String> finishList = list.stream()
-                .filter(r -> fsrsService.isMemoryFirm(CardState.Of(r)) && Integer.parseInt(r.getStr("day_diff")) > 21)
+                .filter(this::condition)
                 .map(r->r.getStr("relation_id"))
                 .collect(Collectors.toList());
         // 记忆构建
@@ -249,6 +249,18 @@ public class StudyServiceImpl extends BaseService implements StudyService {
     }
 
     /**
+     * 判断记忆牢固 规则
+     * @param r
+     * @return
+     */
+    private boolean condition(Record r){
+        // 最近连续四次打卡记录均为easy
+        if ("1".equals(r.getStr("is_consecutive_easy"))) return true;
+        // 记忆遗留度 >85% 且学习时间>21天
+        return fsrsService.isMemoryFirm(CardState.Of(r)) && Integer.parseInt(r.getStr("day_diff")) > 21;
+    }
+
+    /**
      * 获取列表
      *
      * @param type 列表类型
@@ -268,7 +280,7 @@ public class StudyServiceImpl extends BaseService implements StudyService {
             case "3":
                 List<Record> list = Db.find(Db.getSqlPara(SQL_KEY + "queryHaveStudy"));
                 List<String> finishList  = list.stream()
-                        .filter(r -> fsrsService.isMemoryFirm(CardState.Of(r)) && Integer.parseInt(r.getStr("day_diff")) > 21)
+                        .filter(this::condition)
                         .map(r->r.getStr("relation_id"))
                         .collect(Collectors.toList());
                 if ("3".equals(type)){

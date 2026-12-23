@@ -47,8 +47,13 @@ public class ArticleIndexController extends BaseController {
 
 
     @GetMapping("/queryAllArticle")
-    public Result queryAllArticle(String searchValue,String tag){
-        return articleService.queryAllArticle(searchValue, tag);
+    public Result queryAllArticle(String searchValue,String tag,long pageSize,long pageNum){
+        return articleService.queryAllArticle(searchValue, tag, pageSize , pageNum);
+    }
+
+    @GetMapping("/queryAllArticleCount")
+    public Result queryAllArticleCount(String searchValue,String tag){
+        return articleService.queryAllArticleCount(searchValue, tag);
     }
 
     @GetMapping("/queryRecommendArticle")

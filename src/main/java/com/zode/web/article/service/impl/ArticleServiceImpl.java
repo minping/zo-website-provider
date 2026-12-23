@@ -254,7 +254,7 @@ public class ArticleServiceImpl extends BaseService implements ArticleService {
      * @return
      */
     @Override
-    public Result queryAllArticle(String searchValue, String tag) {
+    public Result queryAllArticle(String searchValue, String tag,long pageSize,long pageNum) {
         Kv kv = Kv.create();
         if (StrKit.isNotBlank(searchValue)){
             kv.set("searchValue",searchValue);
@@ -264,8 +264,21 @@ public class ArticleServiceImpl extends BaseService implements ArticleService {
         }
         kv.set("status_value","1");
         List<Record> articleList = Db.find(Db.getSqlPara(SQL_KEY + "queryArticle", kv));
+        articleList = articleList.stream().skip((pageNum - 1) * pageSize).limit(pageSize).collect(Collectors.toList());
         return Result.me().setData(articleList);
     }
 
-
+    @Override
+    public Result queryAllArticleCount(String searchValue, String tag) {
+        Kv kv = Kv.create();
+        if (StrKit.isNotBlank(searchValue)){
+            kv.set("searchValue",searchValue);
+        }
+        if (StrKit.isNotBlank(tag)){
+            kv.set("tag",tag);
+        }
+        kv.set("status_value","1");
+        Record count = Db.findFirst(Db.getSqlPara(SQL_KEY + "queryArticleCount", kv));
+        return Result.me().setData(Kv.by("count",count.getStr("num")));
+    }
 }
