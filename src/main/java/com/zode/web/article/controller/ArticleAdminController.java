@@ -1,10 +1,10 @@
-package com.zode.web.admin.controller;
+package com.zode.web.article.controller;
 
 import com.common.base.BaseController;
 import com.zo.platform.sdk.common.Result;
 import com.jfinal.plugin.activerecord.Record;
+import com.zode.web.article.service.AdminArticleService;
 import com.zode.web.article.dto.ArticleVo;
-import com.zode.web.article.service.ArticleService;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -22,7 +22,7 @@ public class ArticleAdminController extends BaseController {
 
 
     @Resource
-    private ArticleService articleService;
+    private AdminArticleService articleService;
 
     @GetMapping("/queryAllTags")
     public Result queryAllTags(){

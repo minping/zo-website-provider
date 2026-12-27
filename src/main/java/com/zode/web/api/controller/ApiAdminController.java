@@ -1,9 +1,9 @@
-package com.zode.web.admin.controller;
+package com.zode.web.api.controller;
 
 import com.common.base.BaseController;
 import com.zo.platform.sdk.common.Result;
 import com.zode.web.api.dto.ApiSaveDto;
-import com.zode.web.api.service.ApiService;
+import com.zode.web.api.service.ApiAdminService;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
@@ -18,7 +18,7 @@ import javax.annotation.Resource;
 public class ApiAdminController extends BaseController {
 
     @Resource
-    private ApiService apiService;
+    private ApiAdminService apiService;
 
     @PostMapping("/saveApi")
     public Result saveApi(@RequestBody ApiSaveDto apiSaveDto){

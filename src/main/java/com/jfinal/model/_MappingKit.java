@@ -17,7 +17,7 @@ public class _MappingKit {
 	
 	public static void mapping(ActiveRecordPlugin arp) {
 		arp.addMapping("zo_file", "zo_file_id", ZoFile.class);
-		arp.addMapping("zo_platform_user", "zo_platform_user_id", ZoPlatformUser.class);
+		arp.addMapping("zo_user", "zo_user_id", ZoUser.class);
 		arp.addMapping("zo_website_api", "zo_website_api_id", ZoWebsiteApi.class);
 		arp.addMapping("zo_website_api_call_log", "zo_website_api_call_log_id", ZoWebsiteApiCallLog.class);
 		arp.addMapping("zo_website_api_param", "zo_website_api_param_id", ZoWebsiteApiParam.class);

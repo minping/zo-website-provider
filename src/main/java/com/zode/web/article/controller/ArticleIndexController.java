@@ -62,6 +62,7 @@ public class ArticleIndexController extends BaseController {
         return Result.me().success(list);
     }
 
+
     @GetMapping("/queryArticleDetail")
     public Result queryArticleDetail(String id){
         Record detail = articleService.queryArticleDetail(id);

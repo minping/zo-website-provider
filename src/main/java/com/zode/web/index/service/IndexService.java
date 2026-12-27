@@ -17,8 +17,7 @@ public interface IndexService {
 
     /**
      * 关于的信息接口
-     * @param userId
      * @return
      */
-    Result aboutMe(String userId);
+    Result aboutMe();
 }

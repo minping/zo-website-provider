@@ -157,4 +157,20 @@ public abstract class BaseZoWebsiteNoteChapter<M extends BaseZoWebsiteNoteChapte
 		return getLong("code_line_count");
 	}
 	
+	public void setCreatedUserId(java.lang.String createdUserId) {
+		set("created_user_id", createdUserId);
+	}
+	
+	public java.lang.String getCreatedUserId() {
+		return getStr("created_user_id");
+	}
+	
+	public void setCreatedUserName(java.lang.String createdUserName) {
+		set("created_user_name", createdUserName);
+	}
+	
+	public java.lang.String getCreatedUserName() {
+		return getStr("created_user_name");
+	}
+	
 }

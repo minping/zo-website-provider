@@ -5,9 +5,11 @@ import com.jfinal.kit.Kv;
 import com.jfinal.plugin.activerecord.Db;
 import com.jfinal.plugin.activerecord.Record;
 import com.zo.platform.sdk.common.Result;
+import com.zo.platform.starter.session.UserInfoSession;
 import com.zode.web.index.service.IndexService;
 import org.springframework.stereotype.Service;
 
+import javax.annotation.Resource;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
@@ -15,7 +17,6 @@ import java.time.temporal.ChronoUnit;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 /**
  * @author zhoump
@@ -26,6 +27,9 @@ import java.util.stream.Collectors;
 public class IndexServiceImpl extends BaseService implements IndexService {
 
     public static final String SQL_KEY = "website.web.index.";
+
+    @Resource
+    private UserInfoSession userInfoSession;
 
     /**
      * 首页 统计
@@ -45,12 +49,11 @@ public class IndexServiceImpl extends BaseService implements IndexService {
     /**
      * 关于的信息接口
      *
-     * @param userId
      * @return
      */
     @Override
-    public Result aboutMe(String userId) {
-        Record authInfo = Db.findFirst(Db.getSqlPara("website.web.auth.sql.queryInfoById", Kv.by("id", userId)));
+    public Result aboutMe() {
+        Record authInfo = Db.findFirst(Db.getSqlPara("website.web.auth.sql.queryInfoById", Kv.by("userId", userInfoSession.getUserId())));
         if (authInfo == null) {
             return Result.me().success().setData(new HashMap<>());
         }
@@ -59,9 +62,9 @@ public class IndexServiceImpl extends BaseService implements IndexService {
         authInfo.set("work_time",calculateWorkExperience(authInfo.getStr("work_time"))+"年");
         data.put("info", authInfo);
         data.put("processList", processList);
-        List<Record> projectList = Db.find(Db.getSqlPara("website.web.auth.sql.queryProjectList", Kv.by("authId", userId)));
+        List<Record> projectList = Db.find(Db.getSqlPara("website.web.auth.sql.queryProjectList", Kv.by("userId", userInfoSession.getUserId())));
         data.put("projectList", projectList);
-        List<Record> productList = Db.find(Db.getSqlPara("website.web.auth.sql.queryProductList", Kv.by("authId", userId)));
+        List<Record> productList = Db.find(Db.getSqlPara("website.web.auth.sql.queryProductList", Kv.by("userId", userInfoSession.getUserId())));
         data.put("productList", productList);
         return Result.me().success().setData(data);
     }

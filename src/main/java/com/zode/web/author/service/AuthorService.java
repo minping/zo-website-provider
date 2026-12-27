@@ -21,10 +21,9 @@ public interface AuthorService {
 
     /**
      * 查询作者信息
-     * @param authId
      * @return
      */
-    Result queryInfo(String authId);
+    Result queryInfo();
 
     /**
      * 保存项目信息
@@ -38,7 +37,7 @@ public interface AuthorService {
      * @param authId
      * @return
      */
-    Result queryProjectList(String authId);
+    Result queryProjectList();
 
     /**
      * 查询项目信息
@@ -56,10 +55,9 @@ public interface AuthorService {
 
     /**
      * 查询自研项目列表
-     * @param authId
      * @return
      */
-    Result queryProductList(String authId);
+    Result queryProductList();
 
     /**
      * 查询自研项目信息

@@ -15,6 +15,7 @@
             devops,
             work_time
             from zo_website_author
+            where user_id = #para(userId)
     #end
 
     #sql("queryProcessById")
@@ -45,6 +46,7 @@
             user_num
         from zo_website_author_project
         where deleted = '0'
+        and created_user_id = #para(userId)
         order by start_time desc
     #end
 
@@ -79,6 +81,7 @@
             tags
         from zo_website_author_product
         where deleted = '0'
+         and created_user_id = #para(userId)
         order by zo_website_author_product_id desc
     #end
 

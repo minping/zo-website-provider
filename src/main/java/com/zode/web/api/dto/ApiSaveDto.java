@@ -1,6 +1,5 @@
 package com.zode.web.api.dto;
 
-import com.zode.web.article.dto.ApiParamDto;
 import lombok.Data;
 
 import java.util.List;

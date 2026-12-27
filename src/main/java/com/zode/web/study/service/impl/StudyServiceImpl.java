@@ -6,6 +6,7 @@ import com.jfinal.kit.Kv;
 import com.jfinal.plugin.activerecord.Db;
 import com.jfinal.plugin.activerecord.Record;
 import com.zo.platform.sdk.common.kit.StrKit;
+import com.zo.platform.starter.session.UserInfoSession;
 import com.zode.web.fsrs.calculator.FSRSCurveCalculator;
 import com.zode.web.fsrs.dto.CardState;
 import com.zode.web.fsrs.dto.Rating;
@@ -40,6 +41,8 @@ public class StudyServiceImpl extends BaseService implements StudyService {
 
     @Resource
     FsrsService fsrsService;
+    @Resource
+    UserInfoSession userInfoSession;
 
 
     /**
@@ -80,6 +83,8 @@ public class StudyServiceImpl extends BaseService implements StudyService {
         save.set("next_review",String.valueOf(cardState.getNextReview()));
         save.set("learning_phase",String.valueOf(cardState.isLearningPhase()));
         save.set("review_count",String.valueOf(reviewCount));
+        save.set("created_user_id",userInfoSession.getUserId());
+        save.set("created_user_name",userInfoSession.getUserName());
         Db.save("zo_website_study_record",save);
         return success();
     }
@@ -174,6 +179,8 @@ public class StudyServiceImpl extends BaseService implements StudyService {
             save.set("relation_type_text", studyDto.getRelationTypeText());
             save.set("relation_type_value", studyDto.getRelationTypeValue());
             save.set("deleted","0");
+            save.set("created_user_id",userInfoSession.getUserId());
+            save.set("created_user_name",userInfoSession.getUserName());
             Db.save("zo_website_study_ban",save);
         }else{
             Db.deleteById("zo_website_study_ban","relation_id",studyDto.getRelationId());
@@ -197,6 +204,8 @@ public class StudyServiceImpl extends BaseService implements StudyService {
             save.set("relation_type_text", studyDto.getRelationTypeText());
             save.set("relation_type_value", studyDto.getRelationTypeValue());
             save.set("deleted","0");
+            save.set("created_user_id",userInfoSession.getUserId());
+            save.set("created_user_name",userInfoSession.getUserName());
             Db.save("zo_website_study_like",save);
         }else{
             Db.deleteById("zo_website_study_like","relation_id",studyDto.getRelationId());

@@ -275,4 +275,32 @@ public abstract class BaseZoWebsiteApi<M extends BaseZoWebsiteApi<M>> extends Mo
 		return getStr("author");
 	}
 	
+	/**
+	 * 创建人用户id
+	 */
+	public void setCreatedUserId(java.lang.String createdUserId) {
+		set("created_user_id", createdUserId);
+	}
+	
+	/**
+	 * 创建人用户id
+	 */
+	public java.lang.String getCreatedUserId() {
+		return getStr("created_user_id");
+	}
+	
+	/**
+	 * 创建人用户姓名
+	 */
+	public void setCreatedUserName(java.lang.String createdUserName) {
+		set("created_user_name", createdUserName);
+	}
+	
+	/**
+	 * 创建人用户姓名
+	 */
+	public java.lang.String getCreatedUserName() {
+		return getStr("created_user_name");
+	}
+	
 }

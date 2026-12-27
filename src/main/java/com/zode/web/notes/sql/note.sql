@@ -8,6 +8,7 @@
           AND status_value = '1'
           #end
         ORDER BY status_value DESC,updated_time DESC
+        LIMIT 0,8
     #end
 
     #sql("queryChapterList")

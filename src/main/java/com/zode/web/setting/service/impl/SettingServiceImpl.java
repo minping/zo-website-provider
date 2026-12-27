@@ -6,9 +6,12 @@ import com.zo.platform.sdk.common.Result;
 import com.jfinal.plugin.activerecord.Db;
 import com.jfinal.plugin.activerecord.Record;
 import com.zo.platform.sdk.common.kit.StrKit;
+import com.zo.platform.starter.session.UserInfoSession;
 import com.zode.web.setting.dto.SetDto;
 import com.zode.web.setting.service.SettingService;
 import org.springframework.stereotype.Service;
+
+import javax.annotation.Resource;
 
 /**
  * @author zhoump
@@ -19,6 +22,9 @@ import org.springframework.stereotype.Service;
 public class SettingServiceImpl extends BaseService implements SettingService {
 
     private final String SQL_KEY = "website.web.setting.sql.";
+
+    @Resource
+    UserInfoSession userInfoSession;
 
     /**
      * 获取系统配置
@@ -35,6 +41,8 @@ public class SettingServiceImpl extends BaseService implements SettingService {
             setting.set("app", "website");
             setting.set("theme", "light");
             setting.set("user_id", "light");
+            setting.set("created_user_id", userInfoSession.getUserId());
+            setting.set("created_user_name", userInfoSession.getUserName());
             Db.save("zo_website_setting",setting);
             setDto.parse(setting);
         }else{

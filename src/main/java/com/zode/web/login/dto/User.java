@@ -22,7 +22,7 @@ public class User {
 
     public static User fromRecord(Record r){
         User user = new User();
-        user.setUserId(r.getStr("zo_platform_user_id"));
+        user.setUserId(r.getStr("zo_user_id"));
         user.setLoginName(r.getStr("login_name"));
         user.setPhone(r.getStr("phone"));
         user.setName(r.getStr("name"));

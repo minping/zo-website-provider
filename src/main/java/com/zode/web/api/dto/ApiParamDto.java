@@ -1,4 +1,4 @@
-package com.zode.web.article.dto;
+package com.zode.web.api.dto;
 
 import com.jfinal.plugin.activerecord.Record;
 import com.zo.platform.sdk.common.kit.StrKit;
@@ -20,10 +20,12 @@ public class ApiParamDto {
     private String defaultValue;
     private String deleted;
 
-    public Record parseRecord(String apiId){
+    public Record parseRecord(String apiId,String userId, String userName){
         Record record = new Record();
         if (StrKit.isBlank(this.id)){
             record.set("zo_website_api_param_id", StrKit.uuid());
+            record.set("created_user_id", userId);
+            record.set("created_user_name", userName);
         }else{
             record.set("zo_website_api_param_id",this.id);
         }

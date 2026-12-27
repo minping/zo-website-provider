@@ -48,15 +48,23 @@ public abstract class BaseZoWebsiteSetting<M extends BaseZoWebsiteSetting<M>> ex
 	/**
 	 * 用户id
 	 */
-	public void setUserId(java.lang.String userId) {
-		set("user_id", userId);
+	public void setCreatedUserId(java.lang.String createdUserId) {
+		set("created_user_id", createdUserId);
 	}
 	
 	/**
 	 * 用户id
 	 */
-	public java.lang.String getUserId() {
-		return getStr("user_id");
+	public java.lang.String getCreatedUserId() {
+		return getStr("created_user_id");
+	}
+	
+	public void setCreatedUserName(java.lang.String createdUserName) {
+		set("created_user_name", createdUserName);
+	}
+	
+	public java.lang.String getCreatedUserName() {
+		return getStr("created_user_name");
 	}
 	
 }

@@ -19,7 +19,7 @@ public class UserDetail extends User{
 
     public Map<String,Object> parseMap(){
         Map<String,Object> map = new HashMap<>();
-        map.put("zo_platform_user_id",this.getUserId());
+        map.put("zo_user_id",this.getUserId());
         map.put("name",this.getName());
         map.put("sex_text",this.getSexText());
         map.put("sex_value",this.getSexValue());

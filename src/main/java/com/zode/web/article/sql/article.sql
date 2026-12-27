@@ -2,7 +2,9 @@
 
     #sql("queryAllTags")
         select zo_website_article_tag_id as tag_id,name as tag_name,color
-        from zo_website_article_tag where deleted = '0' order by sort_order
+        from zo_website_article_tag
+        where deleted = '0'
+        order by sort_order
     #end
 
     #sql("queryAllTagStatics")
@@ -17,19 +19,30 @@
         GROUP BY t.name,t.zo_website_article_tag_id
     #end
 
-    #sql("queryArticle")
+
+    #sql("queryArticleCount")
+        select count(zo_website_article_id) as num
+        from zo_website_article
+        where deleted = '0'
+          and created_user_id = #para(userId)
+        #if(searchValue) and instr(title,#para(searchValue)) > 0 #end
+        #if(tag) and tag_value = #para(tag) #end
+        #if(status) and status_value = #para(status) #end
+    #end
+
+    #sql("queryAllArticle")
         select zo_website_article_id,title,tag_value,tag_text,author_name,date_format(create_time,'%Y-%m-%d %H:%i') create_time,
                date_format(publish_time,'%Y-%m-%d %H:%i') as publish_time,recommend_read_time,cover_gradient,summary,ifnull(like_count,0) as like_count,
                ifnull(view_count,0) as view_count,status_value,status_text,sort_order
         from zo_website_article
-         where deleted = '0'
+        where deleted = '0'
         #if(searchValue) and instr(title,#para(searchValue)) > 0 #end
         #if(tag) and tag_value = #para(tag) #end
         #if(status) and status_value = #para(status) #end
-         order by create_time desc
+        order by create_time desc
     #end
 
-    #sql("queryArticleCount")
+    #sql("queryAllArticleCount")
         select count(zo_website_article_id) as num
         from zo_website_article
         where deleted = '0'
@@ -86,25 +99,6 @@
         order by a.create_time desc
     #end
 
-    #sql("queryArticleStatics")
-        SELECT
-            COUNT(zo_website_article_id) AS num,
-            SUM(CASE WHEN status_value = '1' THEN 1 ELSE 0 END) AS publish_num,
-            SUM(CASE WHEN status_value = '0' THEN 1 ELSE 0 END) AS un_publish_num,
-            SUM(IFNULL(like_count,0)) AS like_count,
-            SUM(IFNULL(view_count,0)) AS view_count
-        FROM zo_website_article
-        WHERE deleted = '0'
-    #end
-
-    #sql("queryArticleDayStatics")
-        SELECT
-            COUNT(*) AS num,
-            DATE_FORMAT(create_time,'%Y-%m-%d') AS days
-        FROM zo_website_article
-        WHERE deleted = '0'
-        GROUP BY DATE_FORMAT(create_time,'%Y-%m-%d')
-    #end
 
     #sql("viewArticle")
         UPDATE zo_website_article set  view_count  = view_count + 1 where zo_website_article_id =  #para(id)

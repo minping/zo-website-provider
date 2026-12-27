@@ -14,19 +14,6 @@ import java.util.List;
  */
 public interface NotesService {
 
-    /**
-     * 保存笔记
-     * @param noteSaveVo
-     * @return
-     */
-    Result saveNote(NoteSaveVo noteSaveVo);
-
-    /**
-     * 更新发布状态
-     * @param status
-     * @return
-     */
-    Result updateStatus(String id, String status);
 
     /**
      * 查询笔记详情
@@ -36,30 +23,11 @@ public interface NotesService {
     Result queryNoteDetail(String id);
 
     /**
-     * 删除笔记
-     * @param id
-     * @return
-     */
-    Result deleteNote(String id);
-
-    /**
-     * 查询笔记列表
-     * @return
-     */
-    Result queryNoteList();
-
-    /**
      * 查询已发布笔记
      * @return
      */
     Result queryNoteListPublished();
 
-    /**
-     * 保存章节
-     * @param chapterSaveVo
-     * @return
-     */
-    Result saveChapter(ChapterSaveVo chapterSaveVo);
 
     /**
      * 笔记id
@@ -75,19 +43,6 @@ public interface NotesService {
      */
     Result queryChapter(String id);
 
-    /**
-     * 删除章节
-     * @param id
-     * @return
-     */
-    Result deleteChapter(String id);
-
-    /**
-     * 完成本章节
-     * @param id
-     * @return
-     */
-    Result completeChapter(String id);
 
     /**
      * 随机获取一篇笔记小节
@@ -95,12 +50,6 @@ public interface NotesService {
      */
     Result getRandomContent(String noteId);
 
-    /**
-     * 控制面板统计相关
-     *
-     * @return
-     */
-    Result queryNoteStatics(String month);
 
     /**
      * 批量计算笔记
@@ -117,9 +66,6 @@ public interface NotesService {
 
     List<Record> queryAllTags();
 
-    boolean insertTag(String tagName, String tagColor);
-
-    boolean deleteTag(String tagId);
 
     Result queryThinkingData();
 

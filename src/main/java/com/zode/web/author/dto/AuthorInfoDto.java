@@ -2,6 +2,7 @@ package com.zode.web.author.dto;
 
 import lombok.Data;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -24,6 +25,7 @@ public class AuthorInfoDto {
     private String tools;
     private String devops;
     private String workTime;
+    private String userId;
     // 历程
-    List<AuthorProcessDto> processDtoList;
+    List<AuthorProcessDto> processDtoList = new ArrayList<>();
 }

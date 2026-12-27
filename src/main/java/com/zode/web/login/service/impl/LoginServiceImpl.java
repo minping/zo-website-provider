@@ -9,16 +9,16 @@ import com.jfinal.plugin.activerecord.Record;
 import com.zo.platform.sdk.common.kit.StrKit;
 import com.zo.platform.starter.session.ISessionHolder;
 import com.zo.platform.starter.session.UserInfoSession;
-import com.zode.web.login.dto.LoginParam;
-import com.zode.web.login.dto.LoginResult;
-import com.zode.web.login.dto.User;
-import com.zode.web.login.dto.UserDetail;
+import com.zode.web.author.dto.AuthorInfoDto;
+import com.zode.web.author.service.AuthorService;
+import com.zode.web.login.dto.*;
 import com.zode.web.login.enums.ErrorCode;
 import com.zode.web.login.enums.LoginTypeEnum;
 import com.zode.web.login.service.LoginService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import javax.annotation.Resource;
 import java.util.Date;
 import java.util.Map;
 
@@ -34,6 +34,8 @@ public class LoginServiceImpl extends BaseService implements LoginService {
 
     private ISessionHolder sessionHolder;
     private UserInfoSession userInfoSession;
+    @Resource
+    private AuthorService authorService;
 
     @Autowired
     public void setSessionHolder(ISessionHolder sessionHolder) {
@@ -47,6 +49,11 @@ public class LoginServiceImpl extends BaseService implements LoginService {
 
     @Override
     public Result saveUserInfo(UserDetail userDetail) {
+        // 查找是否有相同的手机号码
+        Record exist = Db.findFirst(Db.getSqlPara(SQL_KEY + "queryUserByPhone",Kv.by("phone",userDetail.getPhone())));
+        if (exist != null){
+            return error().setMessage("手机号码已注册!");
+        }
         if (StrKit.isBlank(userDetail.getUserId())){
             // 新增用户
             Record save = new Record();
@@ -56,7 +63,12 @@ public class LoginServiceImpl extends BaseService implements LoginService {
             save.set("created_time",new Date());
             save.set("updated_time",new Date());
             save.set("deleted","0");
-            Db.save("zo_platform_user",save);
+            Db.save("zo_user",save);
+
+            AuthorInfoDto authorInfoDto = new AuthorInfoDto();
+            authorInfoDto.setName(userDetail.getName());
+            authorInfoDto.setUserId(userDetail.getUserId());
+            authorService.saveInfo(authorInfoDto);
         }else{
             // 更新用户
             Record update = new Record();
@@ -65,7 +77,7 @@ public class LoginServiceImpl extends BaseService implements LoginService {
             update.set("created_time",new Date());
             update.set("updated_time",new Date());
             update.set("deleted","0");
-            Db.update("zo_platform_user","zo_platform_user_id",update);
+            Db.update("zo_user","zo_user_id",update);
         }
         return success().setData((User)userDetail);
     }
@@ -154,4 +166,5 @@ public class LoginServiceImpl extends BaseService implements LoginService {
         sessionHolder.clear();
         return success();
     }
+
 }

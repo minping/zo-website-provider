@@ -28,8 +28,8 @@ public class AuthorController extends BaseController {
     }
 
     @GetMapping("/queryInfo")
-    public Result queryInfo(String authId){
-        return authorService.queryInfo(authId);
+    public Result queryInfo(){
+        return authorService.queryInfo();
     }
 
     @PostMapping("/saveProjectInfo")
@@ -38,8 +38,8 @@ public class AuthorController extends BaseController {
     }
 
     @GetMapping("/queryProjectList")
-    public Result queryProjectList(String authId){
-        return authorService.queryProjectList(authId);
+    public Result queryProjectList(){
+        return authorService.queryProjectList();
     }
 
     @GetMapping("/queryProjectInfo")
@@ -53,8 +53,8 @@ public class AuthorController extends BaseController {
     }
 
     @GetMapping("/queryProductList")
-    public Result queryProductList(String authId){
-        return authorService.queryProductList(authId);
+    public Result queryProductList(){
+        return authorService.queryProductList();
     }
 
     @GetMapping("/queryProductInfo")

@@ -49,4 +49,20 @@ public abstract class BaseZoWebsiteArticleTag<M extends BaseZoWebsiteArticleTag<
 		return getLong("sort_order");
 	}
 	
+	public void setCreatedUserName(java.lang.String createdUserName) {
+		set("created_user_name", createdUserName);
+	}
+	
+	public java.lang.String getCreatedUserName() {
+		return getStr("created_user_name");
+	}
+	
+	public void setCreatedUserId(java.lang.String createdUserId) {
+		set("created_user_id", createdUserId);
+	}
+	
+	public java.lang.String getCreatedUserId() {
+		return getStr("created_user_id");
+	}
+	
 }

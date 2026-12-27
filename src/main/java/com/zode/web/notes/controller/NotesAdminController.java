@@ -1,11 +1,11 @@
-package com.zode.web.admin.controller;
+package com.zode.web.notes.controller;
 
 import com.common.base.BaseController;
 import com.jfinal.plugin.activerecord.Record;
 import com.zo.platform.sdk.common.Result;
 import com.zode.web.notes.dto.ChapterSaveVo;
 import com.zode.web.notes.dto.NoteSaveVo;
-import com.zode.web.notes.service.NotesService;
+import com.zode.web.notes.service.NotesAdminService;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
@@ -21,7 +21,7 @@ import java.util.List;
 public class NotesAdminController extends BaseController {
 
     @Resource
-    private NotesService notesService;
+    private NotesAdminService notesService;
 
     @PostMapping("/saveNote")
     public Result saveNote(@RequestBody NoteSaveVo noteSaveVo){

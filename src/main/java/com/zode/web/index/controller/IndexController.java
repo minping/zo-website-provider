@@ -29,8 +29,8 @@ public class IndexController extends BaseController {
     }
 
     @GetMapping("/aboutMe")
-    public Result aboutMe(String userId){
-        return indexService.aboutMe(userId);
+    public Result aboutMe(){
+        return indexService.aboutMe();
     }
 
 }

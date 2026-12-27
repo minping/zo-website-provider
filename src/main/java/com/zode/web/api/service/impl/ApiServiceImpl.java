@@ -7,11 +7,13 @@ import com.jfinal.plugin.activerecord.Db;
 import com.jfinal.plugin.activerecord.Record;
 import com.zo.platform.sdk.common.kit.DateKit;
 import com.zo.platform.sdk.common.kit.StrKit;
+import com.zo.platform.starter.session.UserInfoSession;
 import com.zode.web.api.dto.ApiSaveDto;
 import com.zode.web.api.service.ApiService;
-import com.zode.web.article.dto.ApiParamDto;
+import com.zode.web.api.dto.ApiParamDto;
 import org.springframework.stereotype.Service;
 
+import javax.annotation.Resource;
 import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
@@ -30,90 +32,6 @@ public class ApiServiceImpl extends BaseService implements ApiService {
     private final String SQL_KEY = "website.web.api.sql.";
 
     /**
-     * 保存
-     *
-     * @param apiSaveDto
-     * @return
-     */
-    @Override
-    public Result saveApi(ApiSaveDto apiSaveDto) {
-        Record api = new Record();
-        api.set("name",apiSaveDto.getName());
-        api.set("description",apiSaveDto.getDescription());
-        api.set("endpoint",apiSaveDto.getEndpoint());
-        api.set("method",apiSaveDto.getMethod());
-        api.set("tag_value",apiSaveDto.getTagValue());
-        api.set("tag_text",apiSaveDto.getTagText());
-        api.set("is_free",apiSaveDto.getIsFree());
-        api.set("response_format",apiSaveDto.getResponseFormat());
-        api.set("request_example",apiSaveDto.getRequestExample());
-        api.set("response_example",apiSaveDto.getResponseExample());
-        api.set("status",apiSaveDto.getStatus());
-        api.set("deleted","0");
-        api.set("response_time",apiSaveDto.getResponseTime());
-        api.set("icon",apiSaveDto.getIcon());
-        api.set("author",apiSaveDto.getAuthor());
-        String apiId;
-        if (StrKit.isBlank(apiSaveDto.getId())){
-            // 新增
-            apiId = StrKit.uuid();
-            api.set("zo_website_api_id",apiId);
-            api.set("created_time", DateKit.getNowTime());
-            api.set("updated_time", DateKit.getNowTime());
-            Db.save("zo_website_api",api);
-        }else{
-            // 更新
-            apiId = apiSaveDto.getId();
-            api.set("zo_website_api_id",apiId);
-            api.set("updated_time", DateKit.getNowTime());
-            Db.update("zo_website_api","zo_website_api_id",api);
-        }
-
-        List<ApiParamDto> paramList = apiSaveDto.getParamList();
-        if (!paramList.isEmpty()){
-            List<Record> updateList = paramList.stream().filter(p -> StrKit.isNotBlank(p.getId()))
-                    .map(p -> p.parseRecord(apiId))
-                    .collect(Collectors.toList());
-            List<Record> saveList = paramList.stream().filter(p -> StrKit.isBlank(p.getId()))
-                    .map(p -> p.parseRecord(apiId))
-                    .collect(Collectors.toList());
-            if (!updateList.isEmpty()){
-                Db.batchUpdate("zo_website_api_param","zo_website_api_param_id",updateList,10);
-            }
-            if (!saveList.isEmpty()){
-                Db.batchSave("zo_website_api_param",saveList,10);
-            }
-        }
-        return success();
-    }
-
-    /**
-     * 删除
-     *
-     * @param id
-     * @return
-     */
-    @Override
-    public Result deleteApi(String id) {
-        Record api = new Record();
-        api.set("zo_website_api_id",id);
-        api.set("deleted","1");
-        boolean update = Db.update("zo_website_api", "zo_website_api_id", api);
-        return update ? success() : error().setMessage("删除失败");
-    }
-
-    /**
-     * 查询api列表
-     *
-     * @return
-     */
-    @Override
-    public Result queryApiList() {
-        List<Record> list = Db.find(Db.getSqlPara(SQL_KEY + "queryApiList"));
-        return success().setData(list);
-    }
-
-    /**
      * 查询api数据
      *
      * @param id
@@ -127,49 +45,6 @@ public class ApiServiceImpl extends BaseService implements ApiService {
         return success().setData(api);
     }
 
-    /**
-     * 保存标签
-     *
-     * @param id
-     * @param name
-     * @param color
-     * @return
-     */
-    @Override
-    public Result saveApiTag(String id, String name, String color) {
-        Record tag = new Record();
-        tag.set("tag_name",name);
-        tag.set("tag_color",color);
-        tag.set("deleted","0");
-        if (StrKit.isBlank(id)){
-            // 新增
-            tag.set("zo_website_api_tag_id",StrKit.uuid());
-            tag.set("created_time",DateKit.getNowTime());
-            tag.set("updated_time",DateKit.getNowTime());
-            Db.save("zo_website_api_tag",tag);
-        }else{
-            // 更新
-            tag.set("zo_website_api_tag_id",id);
-            tag.set("updated_time",DateKit.getNowTime());
-            Db.update("zo_website_api_tag","zo_website_api_tag_id",tag);
-        }
-        return success();
-    }
-
-    /**
-     * 删除标签
-     *
-     * @param id
-     * @return
-     */
-    @Override
-    public Result deleteApiTag(String id) {
-        Record api = new Record();
-        api.set("zo_website_api_tag_id",id);
-        api.set("deleted","1");
-        boolean update = Db.update("zo_website_api_tag", "zo_website_api_tag_id", api);
-        return update ? success() : error().setMessage("删除失败");
-    }
 
     /**
      * 查询标签
